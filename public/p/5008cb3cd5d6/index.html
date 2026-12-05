@@ -64,7 +64,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
   function mil(v){ var s=(v/1e6).toFixed(2).replace(/0+$/,'').replace(/\.$/,''); return ar(s); }
-  function money(v){ if(L.purpose==='rent'){ return v>=1e6 ? mil(v)+' مليون جنيه في الشهر' : ar(String(Math.round(v/1000)))+' ألف جنيه في الشهر'; } return mil(v)+' مليون جنيه'; }
+  function money(v){ if(L.purpose==='rent'){ return v>=1e6 ? mil(v)+' مليون جنيه في الشهر' : ar(String(Math.round(v/1000)))+' ألف جنيه في الشهر'; } return v>=1e6 ? mil(v)+' مليون جنيه' : ar(String(Math.round(v/1000)))+' ألف جنيه'; }
   function norm(s){ return s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[؟?،,]/g,' '); }
   function has(s,w){ for(var i=0;i<w.length;i++){ if(s.indexOf(w[i])>-1) return true; } return false; }
   function planText(){
