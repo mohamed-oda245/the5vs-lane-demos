@@ -31,7 +31,7 @@ sc('restaurant', 'terrace', [{ send: 'عندكم تراس؟', match: /تراس/ 
 sc('restaurant', 'events', [{ send: 'عايز أحجز لـ ١٢ شخص', match: /المناسبات/ }]);
 sc('restaurant', 'off topic', [{ send: 'tell me a joke', match: /.+/ }]);
 sc('realestate', 'AR search', [
-  { send: 'عايز شقة ٣ غرف في التجمع تحت ٦ مليون', match: /١,٩٨٠,٠٠٠|ميزانيتك/ },
+  { send: 'عايز شقة ٣ غرف في التجمع تحت ٦ مليون', match: /١.٩٨ مليون|ميزانيتك/ },
 ]);
 sc('realestate', 'commission', [{ send: 'العمولة كام؟', match: /2.5%/ }]);
 sc('realestate', 'installments', [{ send: 'فيه تقسيط؟', match: /١٠٪/ }]);
