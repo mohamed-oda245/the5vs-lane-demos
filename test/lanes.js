@@ -89,10 +89,11 @@ const restaurantScenarios = [
 ];
 
 const realEstateScenarios = [
-  S('E01 AR full search and viewing', ['عايز شقة ٣ غرف في التجمع تحت ٦ مليون', 'tagamo', 'السبت', '٤ العصر', 'محمد', '01012345678', 'أيوه'], { last: BOOKED_DR, any: ['٥,٦٠٠,٠٠٠'] }),
+  S('E01 AR full search and viewing', ['عايز شقة ٣ غرف في التجمع تحت ٦ مليون', 'tagamo', 'السبت', '٤ العصر', 'محمد', '01012345678', 'أيوه'], { last: BOOKED_DR, any: ['١,٩٨٠,٠٠٠'] }),
   S('E02 EN full search and viewing', ['I want to rent a 2 bedroom flat in Maadi', 'maadi', '20k', '2br', 'sunday', '1pm', 'Sara Adel', '01098765432', 'yes'], { last: BOOKED_DR }),
   S('E03 rent search', ['بدور على استوديو مفروش للإيجار', 'maadi', '9k', 'أيوه', 'بكره', '٣ العصر', 'هاني', '01011112222', 'أيوه'], { any: ['٩,٥٠٠'] }),
-  S('E04 budget filters out', ['عايز شقة في مدينة نصر تحت ٢ مليون'], { any: ['مفيش وحدة مطابقة'] }),
+  S('E04 budget 2M in Nasr City finds matches', ['عايز شقة في مدينة نصر تحت ٢ مليون'], { any: ['١,٤٩٠,٠٠٠'] }),
+  S('E04b nothing under 500k', ['عايز شقة في مدينة نصر تحت ٥٠٠ الف'], { any: ['مفيش وحدة مطابقة'] }),
   S('E05 no match asks for name', ['عايز فيلا للبيع في المعادي', '٥ مليون'], { any: ['اسمك'] }),
   S('E06 commission', ['العمولة كام؟'], { any: ['2.5%'] }),
   S('E07 installments', ['فيه تقسيط ومقدم كام؟'], { any: ['١٠٪'] }),
@@ -103,7 +104,7 @@ const realEstateScenarios = [
   S('E12 hours', ['مواعيدكم امتى؟'], { any: ['٧'] }),
   S('E13 location', ['المكتب فين؟'], { any: ['مدينة نصر'] }),
   S('E14 office for rent', ['عايز مكتب للإيجار في التجمع', 'tagamo'], { any: ['٤٥,٠٠٠'] }),
-  S('E15 villa search', ['بدور على فيلا للبيع في الشيخ زايد', 'zayed'], { any: ['١٢,٥٠٠,٠٠٠'] }),
+  S('E15 villa search', ['بدور على فيلا للبيع في الشيخ زايد', 'zayed'], { any: ['١٠,٣٠٠,٠٠٠'] }),
   S('E16 studio rent', ['استوديو للإيجار في المعادي', 'maadi'], { any: ['٩,٥٠٠'] }),
   S('E17 franco search', ['3ayez sha22a lel egar fi maadi'], {}),
   S('E18 typo English', ['lookng for a apartmnt in nasr city'], {}),

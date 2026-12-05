@@ -18,7 +18,7 @@ The clinic demo that came before this one is a separate repo: [clinic-whatsapp-a
 
 **Restaurant (كافيه ليمون / Laymoun Café).** Takes a reservation: party size, day, time, inside or terrace, name, optional phone. It runs a table inventory per 30-minute slot, so Friday and Saturday evenings come back as full and it offers the nearest free times instead of promising a table it does not have. Parties of 9+ go to an events team with a callback. Holds a table 15 minutes, explains the 12% service charge and the terrace minimum on weekend nights, answers the menu with prices, and cancels or moves a booking by reference.
 
-**Real estate (دار للعقارات / Dar Real Estate).** Qualifies the lead (buy or rent, area, budget, bedrooms), then matches against a fixed list of seven invented listings and shows the closest three with size, delivery and notes. Books a viewing slot (Saturday to Thursday, 11 AM to 6 PM, closed Friday, two viewings per hour) and gives a reference. When nothing matches it logs the criteria and takes a name and number for the consultant instead of inventing a listing.
+**Real estate (دار للعقارات / Dar Real Estate).** Qualifies the lead (buy or rent, area, budget, bedrooms), then ranks a 240-listing sale catalogue with a trained two-tower model (`lib/reco.js`, weights in `data/reco-bundle.json`) and shows the top matches with size, delivery, features and the reason each one placed where it did. Rentals come from the smaller rent list in the lane file, since the catalogue holds sale prices only. Books a viewing slot (Saturday to Thursday, 11 AM to 6 PM, closed Friday, two viewings per hour) and gives a reference. When nothing meets the stated requirements it logs the criteria and takes a name and number for the consultant instead of inventing a listing or offering a near miss as a match.
 
 **Gym (جيم بلس / Plus Gym).** Books a free 30-minute trial with a coach, on a calendar with three slots an hour and the 7-8 PM peak already full, so it offers the next open time. Answers membership and personal-training prices, the class schedule, women-only hours, freezing, cancellation notice and student pricing.
 
@@ -57,12 +57,12 @@ Both suites pass with no LLM key set: 814/814 and 32/32.
 - **Reservations, viewings and trials live in server memory**, not a calendar or a booking system. Nothing is written to Google Calendar, a CRM or a real WhatsApp number yet.
 - **No payments, no deposits, no card details** anywhere in the flow.
 - **The WhatsApp Cloud API webhook is not included in this repo.** The clinic repo has one that reuses its engine; adding it here is the same shape and would need a real number and a Meta app.
-- **The menu, listings and prices are examples**, not a live feed. A real client's prices go in the lane config file.
+- **The menu, listings and prices are examples**, not a live feed. A real client's prices go in the lane config file. The real-estate sale catalogue is generated from a fixed seed, and the ranker was trained on hand-ranked pairs, not on client data: `github.com/mohamed-oda245/realestate-reco` has the model, its metrics and the method behind them.
 - **The page is a simulation of WhatsApp**, not the WhatsApp app.
 
 ## Make it a specific business
 
-All of a lane's content lives in its own file: `lib/lanes/restaurant.js` (menu, hours, policies, table counts), `lib/lanes/realestate.js` (listings, commission, viewing hours), `lib/lanes/gym.js` (plans, classes, trial hours). Change the config, keep the engine, and the assistant becomes that business's.
+All of a lane's content lives in its own file: `lib/lanes/restaurant.js` (menu, hours, policies, table counts), `lib/lanes/realestate.js` (rent listings, commission, viewing hours), `lib/reco.js` (the sale ranker), `lib/lanes/gym.js` (plans, classes, trial hours). Change the config, keep the engine, and the assistant becomes that business's.
 
 ## License
 
