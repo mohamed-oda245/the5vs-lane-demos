@@ -31,13 +31,13 @@ sc('restaurant', 'terrace', [{ send: 'عندكم تراس؟', match: /تراس/ 
 sc('restaurant', 'events', [{ send: 'عايز أحجز لـ ١٢ شخص', match: /المناسبات/ }]);
 sc('restaurant', 'off topic', [{ send: 'tell me a joke', match: /.+/ }]);
 sc('realestate', 'AR search', [
-  { send: 'عايز شقة ٣ غرف في التجمع تحت ٦ مليون', match: /5,600,000|ميزانيتك/ },
+  { send: 'عايز شقة ٣ غرف في التجمع تحت ٦ مليون', match: /٥,٦٠٠,٠٠٠|ميزانيتك/ },
 ]);
 sc('realestate', 'commission', [{ send: 'العمولة كام؟', match: /2.5%/ }]);
 sc('realestate', 'installments', [{ send: 'فيه تقسيط؟', match: /١٠٪/ }]);
 sc('realestate', 'viewing flow', [
   { send: 'بدور على شقة للإيجار في المعادي', match: /ميزانيتك/ },
-  { send: '٢٠ ألف', match: /18,000/ },
+  { send: '٢٠ ألف', match: /١٨,٠٠٠/ },
   { send: 'maadi-2br', match: /أنهي يوم/ },
   { send: 'السبت', match: /الساعة كام/ },
   { send: '٣ العصر', match: /اسم/ },

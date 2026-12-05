@@ -72,6 +72,7 @@ function stamp(){ const d=new Date(); return d.getHours().toString().padStart(2,
 function bubble(text, mine){
   const el = document.createElement('div');
   el.className = 'msg ' + (mine ? 'me' : 'bot');
+  el.dir = 'auto';
   el.textContent = text;
   const s = document.createElement('span'); s.className='time'; s.textContent = stamp();
   el.appendChild(s);
