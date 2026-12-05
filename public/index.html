@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<title>WhatsApp Demo</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<style>
+  :root{
+    --accent:#b45309; --accent-soft:#fef3c7; --header:#075e54; --out:#d9fdd3;
+    --bg:#efeae2; --ink:#111b21; --muted:#667781; --line:#e2ddd4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;background:#0b141a;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+  .phone{width:100%;max-width:460px;background:var(--bg);display:flex;flex-direction:column;height:100vh;position:relative}
+  header{background:var(--header);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+  .who{flex:1;min-width:0}
+  .who b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who span{display:block;font-size:12px;opacity:.8}
+  .lanes{display:flex;gap:6px;padding:8px 12px;background:#f7f5f0;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .lanes a{flex:1;text-align:center;font-size:12px;padding:6px 4px;border-radius:999px;text-decoration:none;color:#3b4a54;background:#fff;border:1px solid var(--line)}
+  .lanes a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  #chat{flex:1;overflow-y:auto;padding:14px 12px 4px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:85%;padding:8px 11px;border-radius:10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+  .bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+  .me{background:var(--out);align-self:flex-end;border-top-right-radius:2px}
+  .time{display:block;font-size:10.5px;color:var(--muted);margin-top:4px;text-align:left}
+  .typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:none;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9aa5ab;display:inline-block;animation:b 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  #chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 2px;flex:0 0 auto}
+  #chips button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:#5b3b06;cursor:pointer}
+  form{display:flex;gap:8px;padding:8px 10px 10px;flex:0 0 auto;background:#f7f5f0;border-top:1px solid var(--line)}
+  input{flex:1;font:inherit;font-size:15px;padding:11px 14px;border-radius:999px;border:1px solid var(--line);outline:none;background:#fff}
+  input:focus{border-color:var(--accent)}
+  button.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--header);color:#fff;font-size:18px;cursor:pointer}
+  footer{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 10px;background:#f7f5f0;line-height:1.4}
+  .note{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 0 0}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="avatar" id="avatar">🍋</div>
+    <div class="who"><b id="name">Loading...</b><span id="status">AI assistant · demo</span></div>
+  </header>
+  <div class="lanes" id="lanes"></div>
+  <div id="chat"></div>
+  <div class="typing" id="typing"><i></i><i></i><i></i></div>
+  <div id="chips"></div>
+  <form id="f"><input id="input" autocomplete="off" placeholder="اكتب رسالتك..." /><button class="send" aria-label="send">➤</button></form>
+  <footer id="footer">Demo built by the5vs</footer>
+</div>
+<script>
+const slug = location.pathname.split('/').filter(Boolean)[0] || 'restaurant';
+const sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+const chat = document.getElementById('chat');
+const chips = document.getElementById('chips');
+const typing = document.getElementById('typing');
+const THEME = {
+  restaurant: { accent: '#b45309', soft: '#fef3c7', head: '#8a4b0f' },
+  realestate: { accent: '#0f766e', soft: '#ccfbf1', head: '#115e59' },
+  gym: { accent: '#4338ca', soft: '#e0e7ff', head: '#312e81' },
+};
+const t = THEME[slug] || THEME.restaurant;
+document.documentElement.style.setProperty('--accent', t.accent);
+document.documentElement.style.setProperty('--accent-soft', t.soft);
+document.documentElement.style.setProperty('--header', t.head);
+
+function stamp(){ const d=new Date(); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
+function bubble(text, mine){
+  const el = document.createElement('div');
+  el.className = 'msg ' + (mine ? 'me' : 'bot');
+  el.textContent = text;
+  const s = document.createElement('span'); s.className='time'; s.textContent = stamp();
+  el.appendChild(s);
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  return el;
+}
+async function send(text){
+  if(!text.trim()) return;
+  bubble(text, true);
+  document.getElementById('input').value = '';
+  typing.style.display = 'flex';
+  chat.scrollTop = chat.scrollHeight;
+  try{
+    const res = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sessionId, text, slug }) });
+    const data = await res.json();
+    typing.style.display = 'none';
+    (data.replies || []).forEach((r) => bubble(r, false));
+  }catch(e){
+    typing.style.display = 'none';
+    bubble('Connection problem, try again. / مشكلة في الاتصال، جرب تاني.', false);
+  }
+}
+document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); send(document.getElementById('input').value); });
+
+fetch('/api/chat?slug=' + encodeURIComponent(slug)).then((r) => r.json()).then((m) => {
+  document.getElementById('name').textContent = m.nameAr + ' · ' + m.nameEn;
+  document.getElementById('avatar').textContent = m.emoji || '💬';
+  document.getElementById('footer').textContent = m.footerEn || '';
+  document.title = m.nameEn + ' - WhatsApp Demo';
+  document.getElementById('input').placeholder = 'اكتب رسالتك... / Type a message...';
+  (m.chips || []).forEach((c) => {
+    const b = document.createElement('button'); b.type='button'; b.textContent = c;
+    b.onclick = () => send(c); chips.appendChild(b);
+  });
+  if (m.greet) bubble(m.greet, false);
+  const lanes = document.getElementById('lanes');
+  [['restaurant','مطعم'],['realestate','عقارات'],['gym','جيم']].forEach(([s,label]) => {
+    const a = document.createElement('a'); a.href = '/' + s; a.textContent = label; if (s === slug) a.className = 'on'; lanes.appendChild(a);
+  });
+});
+</script>
+</body>
+</html>
