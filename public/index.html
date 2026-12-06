@@ -59,9 +59,9 @@
 <aside class="pitch">
   <span class="brand">the5vs</span>
   <h1>مساعد واتساب بيخلّص الشغل، مش بس بيرد</h1>
-  <p class="lede">Three working assistants for restaurants, real estate offices and gyms. Each one finishes the job: a table booked with a reference, a viewing appointment, a free trial session. Egyptian Arabic, English and Franco, on one engine.</p>
+  <p class="lede">Four working assistants for restaurants, real estate offices, gyms and salons. Each one finishes the job: a table booked with a reference, a viewing appointment, a free trial session, a stylist booked. Egyptian Arabic, English and Franco, on one engine.</p>
   <ul class="lanes-side" id="lanesSide"></ul>
-  <p class="fine">Interactive demos with invented businesses. Nothing is sent to a real restaurant, office or club.</p>
+  <p class="fine">Interactive demos with invented businesses. Nothing is sent to a real restaurant, office, club or salon.</p>
 </aside>
 <div class="phone">
   <header>
@@ -86,6 +86,7 @@ const THEME = {
   restaurant: { accent: '#b45309', soft: '#fef3c7', head: '#8a4b0f' },
   realestate: { accent: '#0f766e', soft: '#ccfbf1', head: '#115e59' },
   gym: { accent: '#4338ca', soft: '#e0e7ff', head: '#312e81' },
+  salon: { accent: '#be185d', soft: '#fce7f3', head: '#9d174d' },
 };
 const t = THEME[slug] || THEME.restaurant;
 document.documentElement.style.setProperty('--accent', t.accent);
@@ -135,7 +136,7 @@ fetch('/api/chat?slug=' + encodeURIComponent(slug)).then((r) => r.json()).then((
   if (m.greet) bubble(m.greet, false);
   const lanes = document.getElementById('lanes');
   const lanesSide = document.getElementById('lanesSide');
-  [['restaurant','مطعم','Restaurants'],['realestate','عقارات','Real estate'],['gym','جيم','Gyms']].forEach(([s,label,en]) => {
+  [['restaurant','مطعم','Restaurants'],['realestate','عقارات','Real estate'],['gym','جيم','Gyms'],['salon','صالون','Salons']].forEach(([s,label,en]) => {
     const a = document.createElement('a'); a.href = '/' + s; a.textContent = label; if (s === slug) a.className = 'on'; lanes.appendChild(a);
     const li = document.createElement('li');
     const b = document.createElement('a'); b.href = '/' + s; b.textContent = en; if (s === slug) b.className = 'on';
