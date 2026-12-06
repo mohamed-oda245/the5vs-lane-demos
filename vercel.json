@@ -7,6 +7,7 @@
     { "source": "/restaurant", "destination": "/api/chat?page=1&slug=restaurant" },
     { "source": "/realestate", "destination": "/api/chat?page=1&slug=realestate" },
     { "source": "/gym", "destination": "/api/chat?page=1&slug=gym" },
+    { "source": "/salon", "destination": "/api/chat?page=1&slug=salon" },
     { "source": "/", "destination": "/api/chat?page=1&slug=restaurant" }
   ]
 }
