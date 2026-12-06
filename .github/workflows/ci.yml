@@ -25,6 +25,9 @@ jobs:
       - name: Conversation suite (test/lanes.js)
         run: node test/lanes.js
 
+      - name: Salon calendar suite (test/salon.js)
+        run: node test/salon.js
+
       - name: Ranker parity suite (test/reco.js)
         run: node test/reco.js
 
