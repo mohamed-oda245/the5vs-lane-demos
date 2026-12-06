@@ -1,6 +1,6 @@
 # the5vs lane demos: WhatsApp assistants for restaurants, real estate offices and gyms
 
-Three working WhatsApp-style assistants on one shared engine, for the trades the5vs sells into. Each one is bilingual (Egyptian Arabic, English, and Franco-Arab written in Latin letters), answers the questions that trade actually gets, and finishes a real job: a confirmed table, a booked viewing, a booked trial session.
+Three WhatsApp-style assistants on one engine, for the trades the5vs sells into. Each one is bilingual (Egyptian Arabic, English and Franco-Arab written in Latin letters) and finishes a real job instead of answering questions: a confirmed table, a booked viewing, a booked trial session.
 
 Everything here is a demo. The businesses are invented, the menus, listings and coaches do not exist, the chat page only imitates WhatsApp, and no message ever reaches a real business or a real WhatsApp number.
 
@@ -18,11 +18,22 @@ The clinic demo that came before this one is a separate repo: [clinic-whatsapp-a
 
 ## What each lane does
 
-**Restaurant (كافيه ليمون / Laymoun Café).** Takes a reservation: party size, day, time, inside or terrace, name, optional phone. It runs a table inventory per 30-minute slot, so Friday and Saturday evenings come back as full and it offers the nearest free times instead of promising a table it does not have. Parties of 9 or more go to an events team with a callback. It holds a table 15 minutes, explains the 12% service charge and the terrace minimum on weekend nights, answers the menu with prices, and cancels or moves a booking by reference.
+1. **Restaurant (كافيه ليمون / Laymoun Café)** → a table reservation with a reference, or the nearest free times when the slot asked for is full.
+   - Table inventory per 30-minute slot, so Friday and Saturday evenings come back full instead of promising a table the café does not have.
+   - Parties of 9 or more go to an events team with a callback. A table is held 15 minutes.
+   - Explains the 12% service charge and the weekend terrace minimum, answers the menu with prices, and cancels or moves a booking by reference.
+2. **Real estate (دار للعقارات / Dar Real Estate)** → a viewing appointment after qualifying budget, area and bedrooms.
+   - Ranks a 240-listing sale catalogue with a trained two-tower model (`lib/reco.js`, weights in `data/reco-bundle.json`) and shows size, delivery, features and the reason each match placed where it did.
+   - Viewing slots run Saturday to Thursday, 11 AM to 6 PM, two per hour, closed Friday.
+   - Rentals come from the smaller rent list in the lane file, because the catalogue holds sale prices only. When nothing meets the stated requirements it logs the criteria and takes a name and number for the consultant, instead of inventing a listing or passing off a near miss as a match.
+3. **Gym (جيم بلس / Plus Gym)** → a free 30-minute trial with a coach, on a calendar whose evening peak is already full, so it offers the next open time.
+   - Answers membership and personal-training prices, the class schedule, women-only hours, freezing, cancellation notice and student pricing.
 
-**Real estate (دار للعقارات / Dar Real Estate).** Qualifies the lead (buy or rent, area, budget, bedrooms), then ranks a 240-listing sale catalogue with a trained two-tower model (`lib/reco.js`, weights in `data/reco-bundle.json`) and shows the top matches with size, delivery, features and the reason each one placed where it did. Rentals come from the smaller rent list in the lane file, because the catalogue holds sale prices only. It books a viewing slot (Saturday to Thursday, 11 AM to 6 PM, closed Friday, two viewings per hour) and gives a reference. When nothing meets the stated requirements it logs the criteria and takes a name and number for the consultant instead of inventing a listing or passing off a near miss as a match.
+## What the three share
 
-**Gym (جيم بلس / Plus Gym).** Books a free 30-minute trial with a coach on a calendar whose evening peak is already full, so it offers the next open time. It answers membership and personal-training prices, the class schedule, women-only hours, freezing, cancellation notice and student pricing.
+- **Language.** Detects Arabic, English and Franco-Arab, and follows the user when they switch mid-conversation.
+- **No dead ends.** Every reply is checked: never empty, never a refusal ("I can't", "I don't know", "مش عارف"), never the error placeholder. With no LLM key, off-script questions get the lane's own scripted replies, and that is the path the tests cover.
+- **One engine, three configs.** A lane is one file under `lib/lanes/`; the engine and the language handling in `lib/core.js` are shared.
 
 ## What is in the repo
 
@@ -83,7 +94,7 @@ Run on commit `a65e9fc` with Node 22.23.5 and no LLM key set:
 
 Nothing is skipped in CI. The suites are the same commands you run locally, they need no secrets, and the server the HTTP suite talks to is the same `server.js`. The one path CI does not exercise is the LLM fallback, because that needs a key; it is off by default and the scripted replies are what the suites assert on.
 
-The counts in the table above are from a run on this commit, not estimates. If a lane change moves them, the README needs the new numbers; CI tells you when a suite fails but it cannot tell you that this file is stale.
+The counts in the table above are from a run on that commit, not estimates. If a lane change moves them, the README needs the new numbers; CI tells you when a suite fails but it cannot tell you that this file is stale.
 
 ## What is stubbed, and what it does not do
 
@@ -98,6 +109,10 @@ The counts in the table above are from a run on this commit, not estimates. If a
 ## Make it a specific business
 
 All of a lane's content lives in its own file: `lib/lanes/restaurant.js` (menu, hours, policies, table counts), `lib/lanes/realestate.js` (rent listings, commission, viewing hours), `lib/lanes/gym.js` (plans, classes, trial hours), plus `lib/reco.js` for the sale ranker. Change the config, keep the engine, and the assistant becomes that business's. `lib/core.js` holds the language and number handling the lanes share, so a change there affects all three.
+
+## Try it
+
+Open https://the5vs-lane-demos.vercel.app/restaurant and ask for a table for four on Friday at 8 PM. Then ask the same thing in Arabic, in one message. No install, no key.
 
 ## License
 
