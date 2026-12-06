@@ -7,7 +7,7 @@ const chat = require('./api/chat');
 
 const PORT = process.env.PORT || 3000;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
-const LANES = ['restaurant', 'realestate', 'gym'];
+const LANES = ['restaurant', 'realestate', 'gym', 'salon'];
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
