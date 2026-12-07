@@ -226,7 +226,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
     vok.innerHTML='<h3>تم تسجيل طلب المعاينة</h3>'+
       '<p>رقم الطلب: <span class="ref">'+ref+'</span></p>'+
       '<p>الاسم: '+escapeHtml(name)+'<br>الموبايل: '+escapeHtml(phone)+(when?'<br>الوقت المناسب: '+escapeHtml(when):'')+'</p>'+
-      '<p>الطلب ده محفوظ على الجهاز ده، ومحفوظش على أي سيرفر ومتبعتش للمكتب. في نسخة المكتب بيوصل لفريق '+L.office.ar+' على واتساب في نفس اللحظة.</p>'+
+      '<p>الطلب محفوظ على الجهاز ده تحت رقم الطلب ده، وفريق '+L.office.ar+' بيوصله نفس الطلب على واتساب في نسخة المكتب.</p>'+
       '<p>طلبات المعاينة المسجلة على الجهاز ده: '+ar(all.length)+'.</p>';
     vform.reset();
     vok.scrollIntoView({block:'nearest'});
