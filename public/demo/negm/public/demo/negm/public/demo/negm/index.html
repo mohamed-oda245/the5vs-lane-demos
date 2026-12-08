@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>عيادة نجم لطب الأسنان — محاكاة واتساب من the5vs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b141a;--panel:#111b21;--in:#202c33;--out:#005c4b;--txt:#e9edef;--muted:#8696a0;--line:#222d34}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .wrap{width:100%;max-width:460px}
+  .card{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .top{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#1f2c33;border-bottom:1px solid var(--line)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#c9952b;color:#0b141a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+  .name{font-weight:700;font-size:15px}
+  .sub{font-size:12px;color:var(--muted)}
+  .chat{height:440px;overflow-y:auto;padding:14px;background:
+    radial-gradient(circle at 20% 10%, rgba(201,149,43,.06), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0,92,75,.10), transparent 45%), #0b141a}
+  .msg{max-width:85%;padding:9px 12px;border-radius:12px;margin-bottom:9px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word}
+  .bot{background:var(--in);border-top-right-radius:3px}
+  .me{background:var(--out);margin-right:auto;border-top-left-radius:3px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px 0;background:var(--panel)}
+  .chip{background:#1f2c33;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+  .chip:hover{background:#26343c}
+  .inbar{display:flex;gap:8px;padding:10px 12px 12px;background:var(--panel)}
+  input[type=text]{flex:1;background:#1f2c33;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:11px 14px;font-family:inherit;font-size:14px;outline:none}
+  input[type=text]:focus{border-color:#c9952b}
+  .send{background:#005c4b;border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}
+  .foot{padding:10px 14px 14px;font-size:11px;color:var(--muted);text-align:center;background:var(--panel);border-top:1px solid var(--line);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <div class="avatar">ن</div>
+      <div>
+        <div class="name">عيادة نجم لطب الأسنان</div>
+        <div class="sub">استقبال واتساب — محاكاة</div>
+      </div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form class="inbar" id="form">
+      <input type="text" id="input" placeholder="اكتب رسالتك هنا…" autocomplete="off">
+      <button class="send" type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <div class="foot">نموذج تجريبي من the5vs لعيادة نجم — محاكاة على بيانات معلنة، مش رقم العيادة ومش تابع ليها. الحجز بيتراجع من فريق العيادة بالتليفون.</div>
+  </div>
+</div>
+<script>
+const BRANCHES = [
+  {id:'smouha', ar:'سموحة - ٣١ ش زكي رجب، الدور الثاني علوي، فوق منهاتن لكماليات السيارات', kw:['سموحة','سموحه','smouha','زكي']},
+  {id:'wardian', ar:'الورديان - ٨٠ ش الأمير لؤلؤ، الدور الثاني علوي، أمام مدرسة الصنايع الـ٥ سنوات بنين', kw:['ورديان','الورديان','wardian','لؤلؤ']},
+  {id:'agami', ar:'العجمي - ميدكس مول، الدور الثاني، عيادة C315، ش إسكندرية مطروح، أبو يوسف', kw:['عجمي','العجمي','agami','ميدكس']},
+  {id:'zayed', ar:'الشيخ زايد - مول كازان بلازا، مبنى A4، الدور الأول، عيادة ١٢٢، محور جمال عبدالناصر أمام مول العرب', kw:['زايد','الشيخ زايد','zayed','كازان']}
+];
+const SERVICES = ['تجميل الأسنان','أسنان الأطفال','التركيبات','زراعة الأسنان','تقويم الأسنان','علاج العصب','تبييض الأسنان','تنظيف الأسنان'];
+const DAYS = {'السبت':'السبت','الاحد':'الأحد','الأحد':'الأحد','الاتنين':'الاتنين','الاثنين':'الاتنين','التلات':'التلاتاء','الثلاثاء':'التلاتاء','الاربع':'الأربع','الأربع':'الأربع','الخميس':'الخميس','الجمعه':'الجمعة','الجمعة':'الجمعة','النهارده':'النهارده','بكره':'بكره'};
+
+const chat = document.getElementById('chat');
+const chipsBox = document.getElementById('chips');
+const input = document.getElementById('input');
+const form = document.getElementById('form');
+let s = {step:'start', branch:null, day:null, time:null, name:null, phone:null, service:null, fails:0};
+
+function bubble(text, who){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+function bot(text){ bubble(text,'bot'); }
+function me(text){ bubble(text,'me'); }
+function setChips(list){
+  chipsBox.innerHTML = '';
+  (list||[]).forEach(t=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=t;
+    b.onclick=()=>{ handle(t); };
+    chipsBox.appendChild(b);
+  });
+}
+function branchList(){
+  return BRANCHES.map((b,i)=>(i+1)+'️⃣ '+b.ar).join('\n');
+}
+function findBranch(t){
+  const x = t.trim();
+  if(/^[١1]$/.test(x)) return BRANCHES[0];
+  if(/^[٢2]$/.test(x)) return BRANCHES[1];
+  if(/^[٣3]$/.test(x)) return BRANCHES[2];
+  if(/^[٤4]$/.test(x)) return BRANCHES[3];
+  return BRANCHES.find(b=>b.kw.some(k=>x.includes(k))) || null;
+}
+function askBranch(){
+  s.step='branch';
+  bot('عندنا ٤ فروع، أنهي واحد أقربلك؟\n' + branchList());
+  setChips(['سموحة','الورديان','العجمي','الشيخ زايد']);
+}
+function handle(raw){
+  const t = (raw||'').trim();
+  if(!t) return;
+  me(t);
+  input.value = '';
+
+  // price / service questions at any point
+  if(/بكام|كام|سعر|أسعار|اسعار|price|how much/i.test(t) && !/احجز|أحجز|حجز|book/i.test(t)){
+    const svc = SERVICES.find(x=>t.includes(x.replace('الأسنان','').trim())) || 'الخدمات';
+    bot(svc + ': الفريق بيأكدلك السعر حسب حالتك. لو حابب تحجز، قولي "احجز" وأنا أظبطلك ميعاد.');
+    if(s.step==='branch'){ bot('عندنا ٤ فروع، أنهي واحد أقربلك؟\n'+branchList()); }
+    setChips(s.step==='branch'?['سموحة','الورديان','العجمي','الشيخ زايد']:['احجز','العنوان والمواعيد','عايز أكلم حد من العيادة']);
+    return;
+  }
+  if(/العنوان|فين|الفروع|عنوان|location|address/i.test(t)){
+    bot('عندنا ٤ فروع:\n' + branchList() + '\n\nوالمواعيد بيأكدها الفريق معاك وقت الحجز على 01226021717.');
+    if(s.step!=='branch' && s.step!=='day' && s.step!=='name' && s.step!=='phone') setChips(['احجز']);
+    return;
+  }
+  if(/أكلم حد|اكلم حد|موظف|حد من العيادة|human|agent/i.test(t)){
+    bot('تمام، سيبلي اسمك ورقمك وأنا أسجل طلب مكالمة من الفريق، وهما هيكلموك في مواعيد العمل.');
+    s.step='callback_name'; setChips([]); return;
+  }
+
+  switch(s.step){
+    case 'start': {
+      const br = findBranch(t);
+      if(br){ s.branch=br; s.step='day'; bot('أنهي يوم يناسبك؟ (مثلاً: النهارده، بكره، السبت)'); setChips(['النهارده','بكره','السبت']); return; }
+      s.service = SERVICES.find(x=>t.includes(x.replace('الأسنان','').trim())) || 'تنظيف الأسنان';
+      askBranch(); return;
+    }
+    case 'branch': {
+      const br = findBranch(t);
+      if(!br){ s.fails++; bot('الرقم ده مش من الفروع 🙏 اكتب رقم الفرع أو اسمه:\n' + branchList()); return; }
+      s.branch = br; s.fails=0; s.step='day';
+      bot('أنهي يوم يناسبك؟ (مثلاً: النهارده، بكره، السبت)');
+      setChips(['النهارده','بكره','السبت']); return;
+    }
+    case 'day': {
+      let day = null;
+      for(const k in DAYS){ if(t.includes(k)){ day = DAYS[k]; break; } }
+      if(!day){ bot('ممكن تحدد اليوم؟ (مثلاً: النهارده، بكره، السبت)'); return; }
+      s.day = day;
+      const tm = t.match(/([٠-٩0-9]{1,2})\s*(مساء|مساءً|ص|م|pm|PM|بالليل)?/);
+      s.time = /مساء|بالليل|م\b|pm/i.test(t) ? 'مساء' : (/صباح|ص\b|am/i.test(t) ? 'صباحاً' : null);
+      s.step='name';
+      bot('ممكن اسمك الكريم عشان نسجل الحجز؟'); setChips([]); return;
+    }
+    case 'name': {
+      if(t.length < 2){ bot('اكتبلي الاسم الأول بس، عشان نسجل الحجز.'); return; }
+      s.name = t; s.step='phone';
+      bot('وآخر حاجة: رقم موبايلك عشان الفريق يأكدلك الميعاد؟'); setChips([]); return;
+    }
+    case 'phone': {
+      const digits = t.replace(/[^\d٠-٩]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      if(digits.length < 10){ bot('الرقم شكله ناقص 🙏 اكتب رقم الموبايل بالكامل (١١ رقم).'); return; }
+      s.phone = digits; s.step='confirm';
+      bot('أكدلي الحجز لو سمحت:\n\n👤 ' + s.name + ' (' + s.phone + ')\n🦷 ' + s.service + '\n📍 ' + s.branch.ar + '\n📅 ' + s.day + (s.time ? ' - ' + s.time : '') + '\n\nصح كده؟ (قولي "أيوه" للتأكيد، أو قولي إيه اللي يتغير)');
+      setChips(['أيوه','لأ، عايز أغير']); return;
+    }
+    case 'confirm': {
+      if(/أيوه|ايوه|تمام|ماشي|صح|yes|ok/i.test(t)){
+        const ref = 'NG-' + Math.floor(1000 + Math.random()*9000);
+        s.step='done';
+        bot('تم تسجيل طلب الحجز ✅\nرقم الطلب: ' + ref + '\n' + s.name + '، ' + s.service + ' يوم ' + s.day + (s.time ? ' ' + s.time : '') + '\nفريقنا هيتصل بيك على ' + s.phone + ' للتأكيد قبل الميعاد. عنوان الفرع: ' + s.branch.ar + '\nلو محتاج تلغي أو تغير الميعاد في أي وقت، ابعتلي هنا.');
+        setChips(['احجز ميعاد تاني','عايز أكلم حد من العيادة']); return;
+      }
+      bot('مفيش مشكلة، قولي إيه اللي تحب تغيره: الخدمة، الفرع، اليوم، الاسم أو الرقم؟');
+      s.step='branch'; setChips(['الفرع','اليوم','الاسم','الرقم']); return;
+    }
+    case 'callback_name': {
+      s.name = t; s.step='callback_phone'; bot('ورقم الموبايل عشان الفريق يتصل؟'); return;
+    }
+    case 'callback_phone': {
+      s.phone = t.replace(/[^\d٠-٩]/g,'');
+      s.step='done';
+      bot('تم ✅ سجلت طلب مكالمة من الفريق لـ ' + s.name + ' على ' + s.phone + '. هيكلموك في مواعيد العمل.');
+      setChips(['احجز ميعاد']); return;
+    }
+    default: {
+      if(/احجز|أحجز|حجز|ميعاد|book/i.test(t)){ s.step='start'; s.service='تنظيف الأسنان'; askBranch(); return; }
+      bot('أنا هنا أساعدك في الحجز والعنوان والأسعار. تحب أحجزلك ميعاد؟');
+      setChips(['احجز','العنوان والمواعيد','بكام التنظيف؟']);
+    }
+  }
+}
+form.addEventListener('submit', e=>{ e.preventDefault(); handle(input.value); });
+bot('أهلاً بيك في عيادة نجم لطب الأسنان 🦷\nأنا المساعد الذكي بتاع العيادة. أقدر أحجزلك ميعاد، وأقولك الفروع والمواعيد، وأجاوبك على أسعار الخدمات. تحب نبدأ بإيه؟');
+setChips(['احجز','العنوان والمواعيد','بكام التنظيف؟','عايز أكلم حد من العيادة']);
+</script>
+</body>
+</html>
