@@ -85,6 +85,15 @@ node server.js &         # the HTTP suite needs a server
 npm run test:server      # node test/matrix.js, defaults to http://localhost:3000
 ```
 
+The calendar is pinned in the suites, not left to the day you run them. Several rules depend on the weekday (Friday opens at 2 PM for the salon, the 6 to 8 PM stylist peak runs Saturday and Sunday to Thursday, Friday is closed for viewings), so a scenario that says "tomorrow" means a different day depending on when you run it. `test/lanes.js` and `test/salon.js` set `T5VS_NOW=2026-12-09T10:00:00+02:00`, a Wednesday, before they load the engine, so "tomorrow" is always a Thursday. The HTTP suite talks to a server it does not control, so it names its days outright ("on thursday at 7pm") instead of saying "tomorrow", and needs no pin:
+
+```bash
+node server.js &
+npm run test:server
+```
+
+Unset, the live demo uses the real date, which is what a visitor should get. Set, every run is the same run, whatever day it is.
+
 Run with Node 22.23.5 and no LLM key set, on the commit that added the salon lane:
 
 | Suite | What it ran | What it covers |

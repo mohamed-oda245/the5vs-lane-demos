@@ -21,7 +21,7 @@ sc('restaurant', 'AR booking', [
   { send: '٩ مساء', match: /اسم|مليان/ },
 ]);
 sc('restaurant', 'EN booking', [
-  { send: 'book a table for 2 tomorrow at 7pm', match: /name/i },
+  { send: 'book a table for 2 on thursday at 7pm', match: /name/i },
   { send: 'Ali', match: /confirm|yes/i },
   { send: 'yes', match: /Booked ✅/ },
 ]);
@@ -66,7 +66,7 @@ sc('salon', 'AR booking', [
   { send: 'أيوه', match: /اتحجز ✅/ },
 ]);
 sc('salon', 'EN booking', [
-  { send: 'book a haircut with Dina tomorrow at 11am', match: /name/i },
+  { send: 'book a haircut with Dina on wednesday at 11am', match: /name/i },
   { send: 'Layla', match: /confirm/i },
   { send: 'yes', match: /Booked ✅/ },
 ]);

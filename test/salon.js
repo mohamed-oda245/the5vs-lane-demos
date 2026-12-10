@@ -1,3 +1,4 @@
+process.env.T5VS_NOW = '2026-12-09T10:00:00+02:00'; // a Wednesday: pin the calendar so the day-of-week rules do not depend on the run date
 // Salon calendar suite. node test/salon.js
 // Checks what a scripted scenario cannot: the stylist calendar itself. A booked slot must block the next
 // client, cancelling by reference must free it, moving must hold the new slot, and a reference only works once.

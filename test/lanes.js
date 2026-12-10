@@ -1,3 +1,4 @@
+process.env.T5VS_NOW = '2026-12-09T10:00:00+02:00'; // a Wednesday: pin the calendar so the day-of-week rules do not depend on the run date
 // Conversation suite for the three lanes. node test/lanes.js
 // Every reply is checked against the house rules (never empty, never a refusal, never the error
 // placeholder) and each scenario carries its own expectations. Run with no LLM key: the scripted
