@@ -13,7 +13,12 @@ Everything here is a demo. The businesses are invented, the menus, listings, coa
 | Gym (Plus Gym) | https://the5vs-lane-demos.vercel.app/gym | A free trial session with a coach |
 | Salon (Lamsa Salon) | https://the5vs-lane-demos.vercel.app/salon | An appointment with a named stylist and a booking reference, or the nearest free time when that stylist is booked |
 
+| Real gym (Binous Gym, Dubai) | https://the5vs-lane-demos.vercel.app/binous-gym | A visit or coach-session request with a reference, for the front desk to confirm |
+| Real barbershop (Hesham Rabea, Cairo) | https://the5vs-lane-demos.vercel.app/hesham-rabea | A service-and-time request at a chosen branch, for the branch to confirm |
+
 `https://the5vs-lane-demos.vercel.app/` opens the restaurant lane.
+
+The last two are not invented businesses. They are built from a JSON config of what each business publishes on its own site, and the page says plainly that it is a the5vs demo and not affiliated with them. See [Demos for a real business](#demos-for-a-real-business).
 
 The clinic demo that came before this one is a separate repo: [clinic-whatsapp-assistant](https://github.com/mohamed-oda245/clinic-whatsapp-assistant).
 
@@ -49,7 +54,12 @@ lib/engine.js        Conversation engine: turns a message into replies for a lan
 lib/core.js          Shared helpers: Arabic/English language detection, numbers, dates, refusals
 lib/llm.js           Optional free-tier LLM fallback for off-script questions
 lib/page.js          Serves the chat page with the lane's name, chips and footer
-lib/lanes/*.js       One file per lane: all of that business's content and flows
+lib/lanes/*.js       One invented lane per file: all of that demo business's content and flows
+lib/templates/       Config-driven templates for a real business: business.js (shared engine),
+                     gym.js and salon.js (what a gym or a salon is asked about)
+lib/businesses.js    Loads data/businesses/*.json, validates it, builds one lane per business
+data/businesses/     One JSON config per real business: services, prices, hours, branches, sources
+test/businesses.js   Business suite: facts, the request-not-a-slot booking, and no invented numbers
 lib/reco.js          JS port of the real-estate sale ranker
 data/reco-bundle.json    Trained ranker weights and the 240-listing catalogue
 data/reco-reference.json  Python output the port is checked against
@@ -112,6 +122,61 @@ Run with Node 22.23.5 and no LLM key set, on the commit that added the salon lan
 Nothing is skipped in CI. The suites are the same commands you run locally, they need no secrets, and the server the HTTP suite talks to is the same `server.js`. The one path CI does not exercise is the LLM fallback, because that needs a key; it is off by default and the scripted replies are what the suites assert on.
 
 The counts in the table above are from a run on that commit, not estimates. If a lane change moves them, the README needs the new numbers; CI tells you when a suite fails but it cannot tell you that this file is stale.
+
+## Demos for a real business
+
+A real business is a config entry and a deploy, not a build. `data/businesses/<slug>.json` holds
+everything the assistant is allowed to say about that business, and `lib/templates/` holds the
+conversation. Two are live:
+
+| Config | Business | Lane | Currency |
+| --- | --- | --- | --- |
+| `data/businesses/binous-gym.json` | Binous Gym, Al Quoz, Dubai | gym | AED |
+| `data/businesses/hesham-rabea.json` | Hesham Rabea barbershops, Cairo | salon | EGP |
+
+### What a config holds
+
+`name`, `currency`, `hours` (per weekday, with a `closeNote` when the business's own pages disagree
+about a closing time), `services` (each with an Arabic and English name, a numeric price, optional
+`priceFrom`, and the keywords that match it), `programs` and `facilities` for gyms, `packages`,
+`kidsNote`, `paymentNote` and `walkInNote` for salons, `branches` (name, address, phone), `team`
+(named stylists or coaches, empty when the business publishes none), and `provenance`, which records
+the date every value was read and the exact URLs it came from.
+
+`lib/businesses.js` refuses to load a config that is missing a price, a source, a currency or the
+not-affiliated banner, so a half-filled config cannot reach a page.
+
+### The rules the template enforces
+
+- **Only published values.** The assistant cannot say a price, a service, an hour or a branch that
+  is not in the config, because the config is the only place those strings exist.
+- **Where the business contradicts itself, the number is left out.** Binous publishes one closing
+  time in its page data and another on its Google listing, and its one-year personal-training price
+  appears as AED 50,000 on the cards and AED 30,000 in the footer. Hesham Rabea's services page and
+  FAQ say 12 AM while its branches page says 1 AM. In each case the config carries no number, the
+  assistant states what is consistent, and the front desk confirms the rest.
+- **A request, never a promised slot.** These businesses book on a sheet, a phone or a system we do
+  not control, so a booking ends as a logged request with a reference that the branch confirms. An
+  assistant that promises a slot it cannot confirm fails in front of the owner.
+- **No invented people.** Hesham Rabea publishes no barber names, so `team` is empty and the
+  assistant says whoever is free takes it. Where a business does publish stylists, they go in
+  `team` and the flow offers them by name.
+- **Hours are checked, not just quoted.** A requested time outside that weekday's published hours
+  is refused with the real hours, never accepted.
+
+### Add another business
+
+The one-page procedure is [docs/ADD-A-BUSINESS.md](docs/ADD-A-BUSINESS.md): where the values come
+from on a typical gym or salon site, what to do when their pages disagree, and what to check before
+a demo goes to a business.
+
+In short:
+
+1. Copy an existing config, change the slug, the names, the currency and the facts.
+2. Fill `provenance.sources` with the pages you read and `provenance.checked` with the date.
+3. Add a rewrite to `vercel.json` for the new slug.
+4. `npm test` runs `test/businesses.js`, which fails if any reply states a number that is not in
+   that business's config.
 
 ## What is stubbed, and what it does not do
 
