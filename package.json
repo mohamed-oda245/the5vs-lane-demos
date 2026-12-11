@@ -1,13 +1,15 @@
 {
   "name": "the5vs-lane-demos",
   "version": "1.0.0",
-  "description": "WhatsApp-style assistants for restaurants, real estate offices, gyms and salons. Bilingual, rule-based, zero runtime dependencies, fictional demo businesses.",
+  "description": "WhatsApp-style assistants for restaurants, real estate offices, gyms and salons, plus config-driven demos for real businesses. Bilingual, zero runtime dependencies.",
   "license": "MIT",
   "author": "Mohamed Ouda",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/lanes.js && node test/salon.js",
+    "test": "node test/lanes.js && node test/salon.js && node test/businesses.js",
     "test:server": "node test/matrix.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
