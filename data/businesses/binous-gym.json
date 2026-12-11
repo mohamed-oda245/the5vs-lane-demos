@@ -1,0 +1,409 @@
+{
+  "slug": "binous-gym",
+  "lane": "gym",
+  "name": {
+    "ar": "بينوس جيم",
+    "en": "Binous Gym"
+  },
+  "emoji": "🏋️",
+  "typeAr": "جيم",
+  "typeEn": "gym",
+  "city": {
+    "ar": "دبي",
+    "en": "Dubai"
+  },
+  "currency": {
+    "code": "AED",
+    "ar": "درهم",
+    "en": "AED"
+  },
+  "refPrefix": "BG",
+  "themeKey": "gym",
+  "chips": [
+    "بكام الاشتراك؟ 💪",
+    "أسعار التدريب الشخصي؟ 🥊",
+    "المواعيد إيه؟ ⏰",
+    "العنوان فين؟ 📍",
+    "Do you speak English?"
+  ],
+  "footerEn": "Demo built by the5vs. Not affiliated with Binous Gym. Membership and personal-training prices are theirs, as published on binousgym.com on 11 Dec 2026.",
+  "bannerEn": "This is a demo built by the5vs. It is not Binous Gym and is not affiliated with it. Prices, hours and programmes were read from binousgym.com on 11 Dec 2026; nothing was invented.",
+  "bannerAr": "دي صفحة تجريبية من the5vs، مش تابعة لـ Binous Gym ومش بتتكلم باسمه. الأسعار والمواعيد والبرامج مأخوذة من موقعهم binousgym.com بتاريخ ١١ ديسمبر ٢٠٢٦، ومفيش حاجة فيها من عندنا.",
+  "hours": {
+    "source": "https://binousgym.com/ (schema.org openingHoursSpecification in the page head)",
+    "checked": "2026-12-11",
+    "days": {
+      "mon": [
+        "05:00",
+        "24:00"
+      ],
+      "tue": [
+        "05:00",
+        "24:00"
+      ],
+      "wed": [
+        "05:00",
+        "24:00"
+      ],
+      "thu": [
+        "05:00",
+        "24:00"
+      ],
+      "fri": [
+        "05:00",
+        null
+      ],
+      "sat": [
+        "05:00",
+        null
+      ],
+      "sun": [
+        "05:00",
+        null
+      ]
+    },
+    "closeNote": {
+      "ar": "وقت الإغلاق يوم الجمعة والسبت والأحد بيتأكد من الاستقبال.",
+      "en": "The Friday to Sunday closing time is confirmed by the front desk."
+    },
+    "closeNoteDetail": {
+      "ar": "صفحة الموقع بتقول ١٠:٠٠ وGoogle بيقول ١ بعد نص الليل، فمفيش رقم بنقوله.",
+      "en": "Their page says 10:00 and their Google listing says 1 AM, so no number is stated."
+    }
+  },
+  "services": [
+    {
+      "id": "m1",
+      "group": "membership",
+      "ar": "اشتراك شهر",
+      "en": "1 month membership",
+      "price": 1800,
+      "kw": [
+        "شهر",
+        "شهر واحد",
+        "one month",
+        "1 month",
+        "monthly",
+        "month"
+      ]
+    },
+    {
+      "id": "m3",
+      "group": "membership",
+      "ar": "اشتراك ٣ شهور",
+      "en": "3 months membership",
+      "price": 3600,
+      "kw": [
+        "٣ شهور",
+        "3 شهور",
+        "تلات شهور",
+        "3 months",
+        "three months",
+        "quarter"
+      ]
+    },
+    {
+      "id": "m6",
+      "group": "membership",
+      "ar": "اشتراك ٦ شهور",
+      "en": "6 months membership",
+      "price": 6600,
+      "kw": [
+        "٦ شهور",
+        "6 شهور",
+        "ست شهور",
+        "6 months",
+        "six months"
+      ],
+      "noteAr": "بيشمل استشارة تدريب شخصي مجانية.",
+      "noteEn": "Includes one free personal-training consultation."
+    },
+    {
+      "id": "m12",
+      "group": "membership",
+      "ar": "اشتراك سنة",
+      "en": "1 year membership",
+      "price": 12000,
+      "kw": [
+        "سنة",
+        "سنه",
+        "سنة كاملة",
+        "1 year",
+        "one year",
+        "annual",
+        "yearly"
+      ],
+      "noteAr": "بيشمل جلستين تدريب شخصي مجاناً.",
+      "noteEn": "Includes two free one-to-one personal-training sessions."
+    },
+    {
+      "id": "m24",
+      "group": "membership",
+      "ar": "اشتراك سنتين",
+      "en": "2 year membership",
+      "price": 20000,
+      "kw": [
+        "سنتين",
+        "سنتان",
+        "2 year",
+        "two year",
+        "2 years"
+      ]
+    },
+    {
+      "id": "pt-bb-10",
+      "group": "pt",
+      "ar": "تدريب شخصي بودي بلدنج، ١٠ جلسات",
+      "en": "Bodybuilding personal training, 10 sessions",
+      "price": 4000,
+      "kw": [
+        "بودي بلدنج",
+        "bodybuilding",
+        "body building",
+        "تدريب شخصي",
+        "personal training",
+        "10 sessions",
+        "١٠ جلسات",
+        "التدريب الشخصي",
+        "personal trainer",
+        "تدريب شخصيه",
+        "جلسة مع كوتش"
+      ]
+    },
+    {
+      "id": "pt-bb-20",
+      "group": "pt",
+      "ar": "تدريب شخصي بودي بلدنج، ٢٠ جلسة",
+      "en": "Bodybuilding personal training, 20 sessions",
+      "price": 6000,
+      "kw": [
+        "20 sessions",
+        "٢٠ جلسة",
+        "بودي بلدنج ٢٠"
+      ]
+    },
+    {
+      "id": "pt-mma-10",
+      "group": "pt",
+      "ar": "تدريب شخصي MMA، ١٠ جلسات",
+      "en": "MMA personal training, 10 sessions",
+      "price": 3500,
+      "kw": [
+        "mma",
+        "ام ام ايه",
+        "فنون قتالية"
+      ]
+    },
+    {
+      "id": "pt-mma-20",
+      "group": "pt",
+      "ar": "تدريب شخصي MMA، ٢٠ جلسة",
+      "en": "MMA personal training, 20 sessions",
+      "price": 5000,
+      "kw": [
+        "mma 20",
+        "mma twenty"
+      ]
+    },
+    {
+      "id": "pt-box-10",
+      "group": "pt",
+      "ar": "تدريب شخصي بوكسنج، ١٠ جلسات",
+      "en": "Boxing personal training, 10 sessions",
+      "price": 3500,
+      "kw": [
+        "بوكسنج",
+        "boxing",
+        "بوكس"
+      ]
+    },
+    {
+      "id": "pt-box-20",
+      "group": "pt",
+      "ar": "تدريب شخصي بوكسنج، ٢٠ جلسة",
+      "en": "Boxing personal training, 20 sessions",
+      "price": 5000,
+      "kw": [
+        "boxing 20"
+      ]
+    },
+    {
+      "id": "pt-mt-10",
+      "group": "pt",
+      "ar": "تدريب شخصي مواي تاي، ١٠ جلسات",
+      "en": "Muay Thai personal training, 10 sessions",
+      "price": 3500,
+      "kw": [
+        "مواي تاي",
+        "muay thai",
+        "thai boxing",
+        "تايلاندي"
+      ]
+    },
+    {
+      "id": "pt-mt-20",
+      "group": "pt",
+      "ar": "تدريب شخصي مواي تاي، ٢٠ جلسة",
+      "en": "Muay Thai personal training, 20 sessions",
+      "price": 5000,
+      "kw": [
+        "muay thai 20"
+      ]
+    },
+    {
+      "id": "pt-qb-10",
+      "group": "pt",
+      "ar": "تدريب شخصي كويك بوكسنج، ١٠ جلسات",
+      "en": "Quick boxing personal training, 10 sessions",
+      "price": 3500,
+      "kw": [
+        "كويك بوكسنج",
+        "quick boxing"
+      ]
+    },
+    {
+      "id": "pt-qb-20",
+      "group": "pt",
+      "ar": "تدريب شخصي كويك بوكسنج، ٢٠ جلسة",
+      "en": "Quick boxing personal training, 20 sessions",
+      "price": 5000,
+      "kw": [
+        "quick boxing 20"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": "bodybuilding",
+      "ar": "بودي بلدنج",
+      "en": "Bodybuilding",
+      "kw": [
+        "بودي بلدنج",
+        "bodybuilding",
+        "body building"
+      ],
+      "noteAr": "تدريب شخصي فردي بمستويات مبتدئ ومتوسط ومتقدم.",
+      "noteEn": "One-to-one personal training, beginner, intermediate and advanced."
+    },
+    {
+      "id": "mma",
+      "ar": "MMA",
+      "en": "MMA",
+      "kw": [
+        "mma",
+        "ام ام ايه"
+      ],
+      "noteAr": "قفص MMA وتدريب شخصي.",
+      "noteEn": "MMA cage with one-to-one coaching."
+    },
+    {
+      "id": "boxing",
+      "ar": "بوكسنج",
+      "en": "Boxing",
+      "kw": [
+        "بوكسنج",
+        "boxing"
+      ],
+      "noteAr": "حلبة بوكسنج وتدريب شخصي.",
+      "noteEn": "Boxing ring with one-to-one coaching."
+    },
+    {
+      "id": "muaythai",
+      "ar": "مواي تاي",
+      "en": "Muay Thai",
+      "kw": [
+        "مواي تاي",
+        "muay thai"
+      ],
+      "noteAr": "تدريب شخصي.",
+      "noteEn": "One-to-one coaching."
+    },
+    {
+      "id": "quickboxing",
+      "ar": "كويك بوكسنج",
+      "en": "Quick boxing",
+      "kw": [
+        "كويك بوكسنج",
+        "quick boxing"
+      ],
+      "noteAr": "تركيز على السرعة واللياقة.",
+      "noteEn": "Speed and conditioning focused."
+    }
+  ],
+  "facilities": [
+    {
+      "ar": "الأجهزة عندنا Panatta وArsenal وLife Fitness وTechnogym، ومعاهم خطوطنا الخاصة Black Panther وRoyal Tech وBlack Power.",
+      "en": "Equipment is Panatta, Arsenal, Life Fitness and Technogym, alongside their own Black Panther, Royal Tech and Black Power lines.",
+      "kw": [
+        "اجهزة",
+        "أجهزة",
+        "equipment",
+        "machines",
+        "weights",
+        "حديد"
+      ]
+    },
+    {
+      "ar": "فيه لوكرز ودشات مجانية وواي فاي.",
+      "en": "Lockers, showers and Wi-Fi are included.",
+      "kw": [
+        "لوكر",
+        "locker",
+        "دش",
+        "شاور",
+        "shower",
+        "wifi",
+        "واي فاي"
+      ]
+    },
+    {
+      "ar": "فيه حلبة بوكسنج وقفص MMA.",
+      "en": "There is a boxing ring and an MMA cage.",
+      "kw": [
+        "حلبة",
+        "ring",
+        "قفص",
+        "cage"
+      ]
+    }
+  ],
+  "team": [],
+  "branches": [
+    {
+      "id": "alquoz",
+      "ar": "الفرع الرئيسي، القوز",
+      "en": "Al Quoz branch",
+      "addressAr": "١٢ شارع الرصاص، منطقة القوز الصناعية ٣، دبي",
+      "addressEn": "12 Al Rasaas Rd, Al Quoz Industrial Area 3, Dubai, UAE",
+      "phone": "04 223 7637",
+      "kw": [
+        "القوز",
+        "al quoz",
+        "quoz",
+        "main branch",
+        "الفرع الرئيسي",
+        "الرصاص"
+      ]
+    }
+  ],
+  "membershipNoteAr": "الأسعار زي ما هي منشورة على موقعهم. تحب أسجللك طلب زيارة والاستقبال يأكد؟",
+  "membershipNoteEn": "Prices are as published on their site. Shall I log a visit request for the front desk to confirm?",
+  "provenance": {
+    "checked": "2026-12-11",
+    "sources": [
+      "https://binousgym.com/membership",
+      "https://binousgym.com/personal-training",
+      "https://binousgym.com/classes",
+      "https://binousgym.com/contact",
+      "https://binousgym.com/ (openingHoursSpecification)"
+    ],
+    "notes": [
+      "The Arabic business name is a transliteration of their Latin brand name; their site is English only.",
+      "Service names are translated into Arabic; the English names are theirs.",
+      "The '1 Day' membership appears in their menu with no published price, so it is not in the config and the assistant never quotes it.",
+      "The 1-year personal-training price is published as AED 50,000 in the PT cards and AED 30,000 in the footer, so it is left out entirely.",
+      "The Friday to Sunday closing time is published as 10:00 in their structured data and 1 AM on their Google listing, so only the opening time is stated."
+    ]
+  },
+  "itemEmoji": "🏋️"
+}
