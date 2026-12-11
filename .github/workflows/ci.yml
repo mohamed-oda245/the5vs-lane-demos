@@ -31,6 +31,9 @@ jobs:
       - name: Ranker parity suite (test/reco.js)
         run: node test/reco.js
 
+      - name: Business config suite (test/businesses.js)
+        run: node test/businesses.js
+
       - name: Start the demo server
         run: |
           node server.js > server.log 2>&1 &
