@@ -1,0 +1,738 @@
+{
+  "slug": "hesham-rabea",
+  "lane": "salon",
+  "name": {
+    "ar": "هشام رابعة",
+    "en": "Hesham Rabea"
+  },
+  "emoji": "💈",
+  "typeAr": "صالون رجالي",
+  "typeEn": "barbershop",
+  "city": {
+    "ar": "القاهرة",
+    "en": "Cairo"
+  },
+  "currency": {
+    "code": "EGP",
+    "ar": "جنيه",
+    "en": "EGP"
+  },
+  "refPrefix": "HR",
+  "themeKey": "salon",
+  "chips": [
+    "بكام قص الشعر؟ ✂️",
+    "عايز أحجز ميعاد 💈",
+    "الفروع فين؟ 📍",
+    "المواعيد إيه؟ ⏰",
+    "Do you speak English?"
+  ],
+  "footerEn": "Demo built by the5vs. Not affiliated with Hesham Rabea. Services, prices and branches are theirs, as published on heshamrabea.com on 11 Dec 2026.",
+  "bannerEn": "This is a demo built by the5vs. It is not Hesham Rabea and is not affiliated with it. Services, prices and branches were read from heshamrabea.com on 11 Dec 2026; nothing was invented.",
+  "bannerAr": "دي صفحة تجريبية من the5vs، مش تابعة لـ هشام رابعة ومش بتتكلم باسمه. الخدمات والأسعار والفروع مأخوذة من موقعه heshamrabea.com بتاريخ ١١ ديسمبر ٢٠٢٦، ومفيش حاجة فيها من عندنا.",
+  "hours": {
+    "source": "https://heshamrabea.com/premium-barber-services/ and https://heshamrabea.com/address/",
+    "checked": "2026-12-11",
+    "days": {
+      "sat": [
+        "10:00",
+        null
+      ],
+      "sun": [
+        "10:00",
+        null
+      ],
+      "mon": [
+        "10:00",
+        null
+      ],
+      "tue": [
+        "10:00",
+        null
+      ],
+      "wed": [
+        "10:00",
+        null
+      ],
+      "thu": [
+        "10:00",
+        null
+      ],
+      "fri": [
+        "10:00",
+        null
+      ]
+    },
+    "closeNote": {
+      "ar": "بيفتح ١٠ الصبح كل يوم، ووقت الإغلاق بيتأكد من الفرع.",
+      "en": "We open at 10 AM every day; the branch confirms the closing time."
+    },
+    "closeNoteDetail": {
+      "ar": "صفحة الخدمات وصفحة الأسئلة بتقول ١٢ بالليل، وصفحة الفروع بتقول ١ بعد نص الليل.",
+      "en": "The services page and FAQ say 12 AM, the branches page says 1 AM."
+    }
+  },
+  "groups": [
+    {
+      "id": "hair",
+      "ar": "الشعر",
+      "en": "Hair",
+      "kw": [
+        "شعر",
+        "قص",
+        "hair",
+        "haircut",
+        "cut"
+      ]
+    },
+    {
+      "id": "beard",
+      "ar": "الدقن والحلاقة",
+      "en": "Beard and shaving",
+      "kw": [
+        "دقن",
+        "لحية",
+        "حلاقة",
+        "beard",
+        "shave",
+        "shaving"
+      ]
+    },
+    {
+      "id": "skin",
+      "ar": "البشرة",
+      "en": "Skin",
+      "kw": [
+        "بشرة",
+        "وش",
+        "سكين",
+        "skin",
+        "facial",
+        "face"
+      ]
+    },
+    {
+      "id": "hands",
+      "ar": "اليد والرجل",
+      "en": "Hands and feet",
+      "kw": [
+        "ايد",
+        "إيد",
+        "رجل",
+        "قدم",
+        "manicure",
+        "pedicure",
+        "hand",
+        "foot"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "haircut",
+      "group": "hair",
+      "ar": "قص شعر رجالي",
+      "en": "Men's haircut",
+      "price": 500,
+      "kw": [
+        "قص شعر",
+        "قص",
+        "هير كت",
+        "haircut",
+        "hair cut",
+        "cut my hair"
+      ]
+    },
+    {
+      "id": "youth-cut",
+      "group": "hair",
+      "ar": "قص شعر شباب",
+      "en": "Youth haircut",
+      "price": 300,
+      "kw": [
+        "قص شباب",
+        "youth haircut",
+        "youth cut"
+      ]
+    },
+    {
+      "id": "kids-cut",
+      "group": "hair",
+      "ar": "قص شعر أطفال",
+      "en": "Kids haircut",
+      "price": 250,
+      "kw": [
+        "قص اطفال",
+        "قص أطفال",
+        "kids haircut",
+        "kid haircut",
+        "children haircut"
+      ]
+    },
+    {
+      "id": "blowdry",
+      "group": "hair",
+      "ar": "سيشوار",
+      "en": "Blow dry",
+      "price": 200,
+      "kw": [
+        "سيشوار",
+        "blow dry",
+        "blowdry",
+        "blow-dry"
+      ]
+    },
+    {
+      "id": "coloring",
+      "group": "hair",
+      "ar": "صبغة شعر",
+      "en": "Hair coloring",
+      "price": 600,
+      "kw": [
+        "صبغة شعر",
+        "صبغة",
+        "hair coloring",
+        "hair colour",
+        "coloring",
+        "colouring"
+      ]
+    },
+    {
+      "id": "rinsage",
+      "group": "hair",
+      "ar": "حمام كريم (رينساج)",
+      "en": "Hair rinsage",
+      "price": 500,
+      "kw": [
+        "رينساج",
+        "حمام كريم",
+        "rinsage",
+        "rinse"
+      ]
+    },
+    {
+      "id": "light-straight",
+      "group": "hair",
+      "ar": "فرد شعر خفيف",
+      "en": "Light hair straightening",
+      "price": 500,
+      "kw": [
+        "فرد خفيف",
+        "light straightening",
+        "light hair straightening"
+      ]
+    },
+    {
+      "id": "full-straight",
+      "group": "hair",
+      "ar": "فرد شعر كامل",
+      "en": "Full hair straightening",
+      "price": 600,
+      "kw": [
+        "فرد كامل",
+        "فرد شعر",
+        "full straightening",
+        "hair straightening",
+        "straighten"
+      ]
+    },
+    {
+      "id": "olaplex",
+      "group": "hair",
+      "ar": "أولابلكس",
+      "en": "Olaplex",
+      "price": 1000,
+      "kw": [
+        "اولابلكس",
+        "أولابلكس",
+        "olaplex"
+      ]
+    },
+    {
+      "id": "hair-protein",
+      "group": "hair",
+      "ar": "بروتين شعر (من ١٥٠٠ جنيه)",
+      "en": "Hair protein (from EGP 1,500)",
+      "price": 1500,
+      "priceFrom": true,
+      "kw": [
+        "بروتين",
+        "protein",
+        "hair protein",
+        "keratin",
+        "كيراتين"
+      ]
+    },
+    {
+      "id": "royal-oil",
+      "group": "hair",
+      "ar": "زيت رويال",
+      "en": "Royal oil treatment",
+      "price": 600,
+      "kw": [
+        "زيت رويال",
+        "royal oil"
+      ]
+    },
+    {
+      "id": "regular-oil",
+      "group": "hair",
+      "ar": "حمام زيت عادي",
+      "en": "Regular oil bath",
+      "price": 550,
+      "kw": [
+        "حمام زيت",
+        "زيت عادي",
+        "oil bath",
+        "regular oil"
+      ]
+    },
+    {
+      "id": "collagen-oil",
+      "group": "hair",
+      "ar": "حمام زيت كولاجين",
+      "en": "Collagen oil bath",
+      "price": 800,
+      "kw": [
+        "زيت كولاجين",
+        "collagen oil"
+      ]
+    },
+    {
+      "id": "beard-trim",
+      "group": "beard",
+      "ar": "تظبيط دقن",
+      "en": "Beard trim",
+      "price": 200,
+      "kw": [
+        "دقن",
+        "لحية",
+        "beard trim",
+        "beard",
+        "trim"
+      ]
+    },
+    {
+      "id": "beard-color",
+      "group": "beard",
+      "ar": "صبغة دقن",
+      "en": "Beard coloring",
+      "price": 300,
+      "kw": [
+        "صبغة دقن",
+        "beard coloring",
+        "beard colour"
+      ]
+    },
+    {
+      "id": "hydrafacial",
+      "group": "skin",
+      "ar": "هيدرافيشال",
+      "en": "Hydrafacial",
+      "price": 1400,
+      "kw": [
+        "هيدرافيشال",
+        "hydrafacial",
+        "hydra facial"
+      ]
+    },
+    {
+      "id": "hydra-collagen",
+      "group": "skin",
+      "ar": "هيدرا + كولاجين",
+      "en": "Hydra + Collagen",
+      "price": 1600,
+      "kw": [
+        "هيدرا كولاجين",
+        "hydra collagen",
+        "hydra + collagen"
+      ]
+    },
+    {
+      "id": "hydra-oxygen",
+      "group": "skin",
+      "ar": "هيدرا أوكسيجين",
+      "en": "Hydra Oxygen",
+      "price": 2000,
+      "kw": [
+        "هيدرا اوكسيجين",
+        "hydra oxygen"
+      ]
+    },
+    {
+      "id": "collagen-skin",
+      "group": "skin",
+      "ar": "كولاجين للبشرة",
+      "en": "Collagen skin treatment",
+      "price": 900,
+      "kw": [
+        "كولاجين بشرة",
+        "collagen skin"
+      ]
+    },
+    {
+      "id": "bioderma",
+      "group": "skin",
+      "ar": "بيوديرما للبشرة",
+      "en": "Bioderma skin treatment",
+      "price": 600,
+      "kw": [
+        "بيوديرما",
+        "bioderma"
+      ]
+    },
+    {
+      "id": "wax",
+      "group": "skin",
+      "ar": "واكس",
+      "en": "Wax",
+      "price": 200,
+      "kw": [
+        "واكس",
+        "wax",
+        "waxing"
+      ]
+    },
+    {
+      "id": "hand-care",
+      "group": "hands",
+      "ar": "عناية باليد",
+      "en": "Hand care",
+      "price": 300,
+      "kw": [
+        "عناية باليد",
+        "يد",
+        "hand care",
+        "manicure"
+      ]
+    },
+    {
+      "id": "foot-care",
+      "group": "hands",
+      "ar": "عناية بالرجل",
+      "en": "Foot care",
+      "price": 400,
+      "kw": [
+        "عناية بالرجل",
+        "قدم",
+        "foot care"
+      ]
+    },
+    {
+      "id": "pedicure",
+      "group": "hands",
+      "ar": "باديكير كامل",
+      "en": "Full pedicure",
+      "price": 700,
+      "kw": [
+        "باديكير",
+        "pedicure"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "groom-1",
+      "ar": "باكدج عريس يوم",
+      "en": "1 day groom package",
+      "price": 4500,
+      "kw": [
+        "باكدج عريس",
+        "groom package",
+        "1 day groom"
+      ]
+    },
+    {
+      "id": "groom-2",
+      "ar": "باكدج عريس يومين",
+      "en": "2 days groom package",
+      "price": 5000,
+      "kw": [
+        "باكدج يومين",
+        "2 days groom"
+      ]
+    },
+    {
+      "id": "groom-home",
+      "ar": "باكدج عريس في البيت",
+      "en": "Home service groom package",
+      "price": 6000,
+      "kw": [
+        "خدمة منزلية",
+        "في البيت",
+        "home service",
+        "home groom"
+      ]
+    }
+  ],
+  "packagesNoteAr": "الباكدجات مش قابلة للتحويل، وبيتضاف ١٠٠٠ جنيه لو الترقية من عناية عادية لهيدرافيشال.",
+  "packagesNoteEn": "Packages are non-transferable, and EGP 1,000 is added when upgrading from regular skin care to Hydrafacial.",
+  "kidsNoteAr": "فيه قص شعر للأطفال بـ ٢٥٠ جنيه.",
+  "kidsNoteEn": "Kids haircuts are available at EGP 250.",
+  "paymentNoteAr": "الفرع بيقبل كاش وكارت.",
+  "paymentNoteEn": "Branches take cash and card.",
+  "walkInNoteAr": "صفحة الفروع بتقول الدخول بدون ميعاد، وصفحة الأسئلة بتقول الحجز مفضل. فلو عايز، أسجللك طلب ميعاد والفرع يأكدلك، ولو مش متاح تقدر تدخل من غير ميعاد.",
+  "walkInNoteEn": "Their branches page says walk-in with no booking needed, while their FAQ recommends booking. So I can log a request for the branch to confirm, and if nothing is free you can still walk in.",
+  "team": [],
+  "branches": [
+    {
+      "id": "hr-mall",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "هشام رابعة مول",
+      "en": "Hesham Rabea Mall",
+      "addressAr": "شارع التسعين، التجمع الخامس",
+      "addressEn": "90th Street, Fifth Settlement",
+      "phone": "01010552019",
+      "kw": [
+        "هشام رابعة مول",
+        "hesham rabea mall",
+        "التسعين",
+        "90th",
+        "التجمع"
+      ]
+    },
+    {
+      "id": "hala",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "هلا مول",
+      "en": "Hala Mall",
+      "addressAr": "٣١٤ شارع التسعين، التجمع الخامس",
+      "addressEn": "314 90th Street, Fifth Settlement",
+      "phone": "01559404006",
+      "kw": [
+        "هلا مول",
+        "hala mall",
+        "هلا"
+      ]
+    },
+    {
+      "id": "mivida",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "ميفيدا",
+      "en": "Mivida",
+      "addressAr": "كومباوند ميفيدا، B5 قصاد CIB",
+      "addressEn": "Mivida Compound, B5 opposite CIB",
+      "phone": "01150478189",
+      "kw": [
+        "ميفيدا",
+        "mivida"
+      ]
+    },
+    {
+      "id": "cairo-festival",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "كايرو فيستيفال",
+      "en": "Cairo Festival",
+      "addressAr": "جنوب أكاديمية الشرطة، جنب جامع الشرطة",
+      "addressEn": "South of Police Academy, next to Police Mosque",
+      "phone": "01274744468",
+      "kw": [
+        "كايرو فيستيفال",
+        "cairo festival",
+        "cfc"
+      ]
+    },
+    {
+      "id": "hyde-park",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "هايد بارك",
+      "en": "Hyde Park",
+      "addressAr": "بوابة ٣، وحدة CVA 04-02، قصاد البريد المصري",
+      "addressEn": "Gate 3, Unit CVA 04-02, opposite Egypt Post",
+      "phone": "01034941250",
+      "kw": [
+        "هايد بارك",
+        "hyde park"
+      ]
+    },
+    {
+      "id": "rehab",
+      "areaAr": "القاهرة الجديدة",
+      "areaEn": "New Cairo",
+      "ar": "ذا كورنر مول",
+      "en": "Rehab, The Corner Mall",
+      "addressAr": "قصاد بوابة ٦، مدينة الرحاب",
+      "addressEn": "Opposite Gate 6, Rehab City",
+      "phone": "01200011832",
+      "kw": [
+        "الرحاب",
+        "rehab",
+        "كورنر",
+        "corner mall"
+      ]
+    },
+    {
+      "id": "madinaty-south",
+      "areaAr": "مدينتي",
+      "areaEn": "Madinaty",
+      "ar": "ساوث بارك",
+      "en": "Madinaty, South Park",
+      "addressAr": "ساوث بارك، فود كورت جنب أوسكار",
+      "addressEn": "South Park, Food Court next to Oscar",
+      "phone": "01055295483",
+      "kw": [
+        "مدينتي ساوث",
+        "south park",
+        "ساوث بارك"
+      ]
+    },
+    {
+      "id": "madinaty-arabesque",
+      "areaAr": "مدينتي",
+      "areaEn": "Madinaty",
+      "ar": "أرابيسك مول",
+      "en": "Madinaty, Arabesque Mall",
+      "addressAr": "أرابيسك مول، قصاد بنك مصر",
+      "addressEn": "Arabesque Mall, opposite Banque Misr",
+      "phone": "01282825197",
+      "kw": [
+        "ارابيسك",
+        "أرابيسك",
+        "arabesque"
+      ]
+    },
+    {
+      "id": "madinaty-strip",
+      "areaAr": "مدينتي",
+      "areaEn": "Madinaty",
+      "ar": "ذا سترب",
+      "en": "Madinaty, The Strip",
+      "addressAr": "ذا سترب مول",
+      "addressEn": "The Strip Mall",
+      "phone": "01036948920",
+      "kw": [
+        "السترب",
+        "ذا سترب",
+        "the strip",
+        "strip"
+      ]
+    },
+    {
+      "id": "merghany",
+      "areaAr": "مصر الجديدة",
+      "areaEn": "Heliopolis",
+      "ar": "الميرغني",
+      "en": "El Merghany",
+      "addressAr": "١٢٣ شارع الميرغني، مصر الجديدة",
+      "addressEn": "123 El Merghany St, Heliopolis",
+      "phone": "01211185864",
+      "kw": [
+        "الميرغني",
+        "merghany",
+        "مصر الجديدة",
+        "heliopolis"
+      ]
+    },
+    {
+      "id": "hegaz",
+      "areaAr": "مصر الجديدة",
+      "areaEn": "Heliopolis",
+      "ar": "الحجاز",
+      "en": "El Hegaz",
+      "addressAr": "٩١ شارع الحجاز، جنب CIB",
+      "addressEn": "91 El Hegaz St, next to CIB",
+      "phone": "01558587112",
+      "kw": [
+        "الحجاز",
+        "hegaz",
+        "hijaz"
+      ]
+    },
+    {
+      "id": "lasilki",
+      "areaAr": "المعادي",
+      "areaEn": "Maadi",
+      "ar": "اللاسلكي",
+      "en": "Maadi, El Lasilki",
+      "addressAr": "٢١٢ شارع اللاسلكي، قصاد مترو ماركت",
+      "addressEn": "212 El Lasilki St, opposite Metro Market",
+      "phone": "01044089068",
+      "kw": [
+        "اللاسلكي",
+        "lasilki",
+        "المعادي",
+        "maadi"
+      ]
+    },
+    {
+      "id": "carrefour-maadi",
+      "areaAr": "المعادي",
+      "areaEn": "Maadi",
+      "ar": "كارفور المعادي",
+      "en": "Carrefour Maadi",
+      "addressAr": "جنب فودافون، الزهراء، المعادي",
+      "addressEn": "Next to Vodafone, El Zahraa, Maadi",
+      "phone": "01006086433",
+      "kw": [
+        "كارفور",
+        "carrefour"
+      ]
+    },
+    {
+      "id": "sheikh-zayed",
+      "areaAr": "الشيخ زايد",
+      "areaEn": "Sheikh Zayed",
+      "ar": "الشيخ زايد",
+      "en": "Sheikh Zayed",
+      "addressAr": "طريق دهشور الرابط، الشيخ زايد",
+      "addressEn": "Dahshour Link Road, Sheikh Zayed",
+      "phone": "01222646023",
+      "kw": [
+        "الشيخ زايد",
+        "sheikh zayed",
+        "زايد"
+      ]
+    },
+    {
+      "id": "mansoura",
+      "areaAr": "المنصورة",
+      "areaEn": "Mansoura",
+      "ar": "المنصورة",
+      "en": "Mansoura",
+      "addressAr": "المشاية بلازا، محل ١٤، قصاد فندق رمادا",
+      "addressEn": "El Mashaya Plaza, shop 14, opposite Ramada Hotel",
+      "phone": "01120711270",
+      "kw": [
+        "المنصورة",
+        "mansoura"
+      ]
+    },
+    {
+      "id": "stella",
+      "areaAr": "الساحل الشمالي",
+      "areaEn": "North Coast",
+      "ar": "ستيلا ووك",
+      "en": "North Coast, Stella Walk",
+      "addressAr": "ستيلا ووك، الساحل الشمالي",
+      "addressEn": "Stella Walk, North Coast",
+      "phone": "01222646033",
+      "kw": [
+        "الساحل",
+        "ستيلا",
+        "stella",
+        "north coast",
+        "الساحل الشمالي"
+      ]
+    }
+  ],
+  "provenance": {
+    "checked": "2026-12-11",
+    "sources": [
+      "https://heshamrabea.com/premium-barber-services/ (price list and hours)",
+      "https://heshamrabea.com/address/ (16 branches and phones)",
+      "https://heshamrabea.com/faq/ (hours, payment, kids cuts, booking advice)",
+      "https://heshamrabea.com/contact/ (branch phones and emails)"
+    ],
+    "notes": [
+      "No barber names are published anywhere on their site, so the config's team list is empty and the assistant says whoever is free takes it. No name was invented.",
+      "The closing time conflicts between their pages (12 AM on two, 1 AM on one), so it is left out and the branch confirms it.",
+      "Their branches page says walk-in only, their FAQ says booking is recommended; the assistant reflects both and hands the confirmation to the branch.",
+      "Their site has no online booking, no booking platform and no WhatsApp link, which is the gap this demo fills."
+    ]
+  },
+  "itemEmoji": "✂️"
+}
