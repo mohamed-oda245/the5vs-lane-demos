@@ -1,13 +1,39 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/chat.js": { "maxDuration": 30, "includeFiles": "public/index.html" }
+    "api/chat.js": {
+      "maxDuration": 30,
+      "includeFiles": "public/index.html"
+    }
   },
   "rewrites": [
-    { "source": "/restaurant", "destination": "/api/chat?page=1&slug=restaurant" },
-    { "source": "/realestate", "destination": "/api/chat?page=1&slug=realestate" },
-    { "source": "/gym", "destination": "/api/chat?page=1&slug=gym" },
-    { "source": "/salon", "destination": "/api/chat?page=1&slug=salon" },
-    { "source": "/", "destination": "/api/chat?page=1&slug=restaurant" }
+    {
+      "source": "/restaurant",
+      "destination": "/api/chat?page=1&slug=restaurant"
+    },
+    {
+      "source": "/realestate",
+      "destination": "/api/chat?page=1&slug=realestate"
+    },
+    {
+      "source": "/gym",
+      "destination": "/api/chat?page=1&slug=gym"
+    },
+    {
+      "source": "/salon",
+      "destination": "/api/chat?page=1&slug=salon"
+    },
+    {
+      "source": "/binous-gym",
+      "destination": "/api/chat?page=1&slug=binous-gym"
+    },
+    {
+      "source": "/hesham-rabea",
+      "destination": "/api/chat?page=1&slug=hesham-rabea"
+    },
+    {
+      "source": "/",
+      "destination": "/api/chat?page=1&slug=restaurant"
+    }
   ]
 }
