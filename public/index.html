@@ -39,6 +39,8 @@
   button.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--header);color:#fff;font-size:18px;cursor:pointer}
   footer{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 10px;background:#f7f5f0;line-height:1.4}
   .note{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 0 0}
+  .banner{display:none;background:#fff7e6;border-bottom:1px solid #f0d9a8;color:#7a4d00;font-size:11.5px;line-height:1.55;padding:8px 12px;flex:0 0 auto}
+  .banner.show{display:block}
   @media (min-width:900px){
     .stage{align-items:center;justify-content:center;gap:64px;padding:48px 56px}
     .pitch{display:block;flex:0 0 400px;max-width:400px;color:#eaf5f1;text-align:right}
@@ -69,6 +71,7 @@
     <div class="who"><b id="name">Loading...</b><span id="status">AI assistant · demo</span></div>
   </header>
   <div class="lanes" id="lanes"></div>
+  <div class="banner" id="banner" dir="rtl"></div>
   <div id="chat"></div>
   <div class="typing" id="typing"><i></i><i></i><i></i></div>
   <div id="chips"></div>
@@ -88,10 +91,13 @@ const THEME = {
   gym: { accent: '#4338ca', soft: '#e0e7ff', head: '#312e81' },
   salon: { accent: '#be185d', soft: '#fce7f3', head: '#9d174d' },
 };
-const t = THEME[slug] || THEME.restaurant;
-document.documentElement.style.setProperty('--accent', t.accent);
-document.documentElement.style.setProperty('--accent-soft', t.soft);
-document.documentElement.style.setProperty('--header', t.head);
+function applyTheme(key){
+  const t = THEME[key] || THEME.restaurant;
+  document.documentElement.style.setProperty('--accent', t.accent);
+  document.documentElement.style.setProperty('--accent-soft', t.soft);
+  document.documentElement.style.setProperty('--header', t.head);
+}
+applyTheme(slug);
 
 function stamp(){ const d=new Date(); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
 function bubble(text, mine){
@@ -134,12 +140,20 @@ fetch('/api/chat?slug=' + encodeURIComponent(slug)).then((r) => r.json()).then((
     b.onclick = () => send(c); chips.appendChild(b);
   });
   if (m.greet) bubble(m.greet, false);
+  if (m.themeKey) applyTheme(m.themeKey);
+  const banner = document.getElementById('banner');
+  if (m.bannerAr || m.bannerEn) {
+    banner.textContent = m.bannerAr || m.bannerEn;
+    banner.dir = m.bannerAr ? 'rtl' : 'ltr';
+    banner.className = 'banner show';
+  }
   const lanes = document.getElementById('lanes');
   const lanesSide = document.getElementById('lanesSide');
   [['restaurant','مطعم','Restaurants'],['realestate','عقارات','Real estate'],['gym','جيم','Gyms'],['salon','صالون','Salons']].forEach(([s,label,en]) => {
-    const a = document.createElement('a'); a.href = '/' + s; a.textContent = label; if (s === slug) a.className = 'on'; lanes.appendChild(a);
+    const on = s === (m.lane || slug);
+    const a = document.createElement('a'); a.href = '/' + s; a.textContent = label; if (on) a.className = 'on'; lanes.appendChild(a);
     const li = document.createElement('li');
-    const b = document.createElement('a'); b.href = '/' + s; b.textContent = en; if (s === slug) b.className = 'on';
+    const b = document.createElement('a'); b.href = '/' + s; b.textContent = en; if (on) b.className = 'on';
     li.appendChild(b); lanesSide.appendChild(li);
   });
 });
