@@ -61,9 +61,9 @@
 <aside class="pitch">
   <span class="brand">the5vs</span>
   <h1>مساعد واتساب بيخلّص الشغل، مش بس بيرد</h1>
-  <p class="lede">Four working assistants for restaurants, real estate offices, gyms and salons. Each one finishes the job: a table booked with a reference, a viewing appointment, a free trial session, a stylist booked. Egyptian Arabic, English and Franco, on one engine.</p>
+  <p class="lede" id="lede">Four working assistants for restaurants, real estate offices, gyms and salons. Each one finishes the job: a table booked with a reference, a viewing appointment, a free trial session, a stylist booked. Egyptian Arabic, English and Franco, on one engine.</p>
   <ul class="lanes-side" id="lanesSide"></ul>
-  <p class="fine">Interactive demos with invented businesses. Nothing is sent to a real restaurant, office, club or salon.</p>
+  <p class="fine" id="fine">Interactive demos with invented businesses. Nothing is sent to a real restaurant, office, club or salon.</p>
 </aside>
 <div class="phone">
   <header>
@@ -141,6 +141,10 @@ fetch('/api/chat?slug=' + encodeURIComponent(slug)).then((r) => r.json()).then((
   });
   if (m.greet) bubble(m.greet, false);
   if (m.themeKey) applyTheme(m.themeKey);
+  if (m.bannerEn) {
+    document.getElementById('lede').textContent = 'A working demo for ' + m.nameEn + ', built from what the business publishes on its own site: its services, its prices, its hours and its branches. Ask it anything a customer would ask.';
+    document.getElementById('fine').textContent = 'Demo built by the5vs. Not affiliated with ' + m.nameEn + '. Values read on ' + (m.checked || 'the date shown in the footer') + '.';
+  }
   const banner = document.getElementById('banner');
   if (m.bannerAr || m.bannerEn) {
     banner.textContent = m.bannerAr || m.bannerEn;
