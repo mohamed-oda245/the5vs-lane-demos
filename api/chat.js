@@ -25,7 +25,21 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
     const lane = laneOf(slug);
     const m = lane.meta;
-    res.status(200).json({ slug, nameAr: m.nameAr, nameEn: m.nameEn, emoji: m.emoji, chips: m.chips, footerEn: m.footerEn, typeEn: m.typeEn, greet: lane.greeting({ lang: 'ar', turns: 0 }) });
+    res.status(200).json({
+      slug,
+      nameAr: m.nameAr,
+      nameEn: m.nameEn,
+      emoji: m.emoji,
+      chips: m.chips,
+      footerEn: m.footerEn,
+      typeEn: m.typeEn,
+      lane: lane.business ? (lane.config && lane.config.lane) || 'business' : slug,
+      themeKey: m.themeKey || slug,
+      bannerAr: m.bannerAr || null,
+      bannerEn: m.bannerEn || null,
+      checked: lane.business && lane.config && lane.config.provenance ? lane.config.provenance.checked : null,
+      greet: lane.greeting({ lang: 'ar', turns: 0 }),
+    });
     return;
   }
   if (req.method !== 'POST') {
