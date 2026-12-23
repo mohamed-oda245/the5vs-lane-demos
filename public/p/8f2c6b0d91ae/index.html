@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
 .wrap{width:100%;max-width:430px}
 .banner{background:#fff7e6;border:1px solid #f0d9a8;color:#7a4d00;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 12px}
 .hero{position:relative;border-radius:14px;overflow:hidden;background:#d9e5e2}
-.hero img{display:block;width:100%;height:220px;object-fit:cover}
+.hero svg{display:block;width:100%;height:220px}
 .hero .tag{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(18,33,31,.82);color:#fff;font-size:12px;padding:5px 9px;border-radius:999px}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .thumbs img{display:block;width:100%;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#d9e5e2}
@@ -60,18 +60,65 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
   <p class="banner">صفحة تجريبية من the5vs. مبنية من إعلان Egypt Best Properties المنشور على Property Finder، ومش تابعة للمكتب ومش بتتكلم باسمه. كل رقم ومواصفة على الصفحة من الإعلان نفسه.</p>
 
   <div class="hero">
-    <img src="https://static.shared.propertyfinder.eg/media/images/listing/FD03W5JMQTTBDVH5JDS9QSHXDR/efe91c2e-cab6-428e-9ab1-6e96e1eb4303/1312x894.webp?v=0af000141c2d654249c8731214df7804" alt="صورة الوحدة من الإعلان" referrerpolicy="no-referrer">
-    <span class="tag">صور من الإعلان</span>
+    <svg viewBox="0 0 430 220" role="img" aria-label="رسم توضيحي لفيلا داخل كومبوند: مبنى بثلاث وحدات، نخيل، ممر حجري، وبركة ماء" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dff1ec"/><stop offset="1" stop-color="#f4f8f7"/>
+        </linearGradient>
+        <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a8d3bd"/><stop offset="1" stop-color="#7fbd9f"/>
+        </linearGradient>
+      </defs>
+      <rect width="430" height="220" fill="url(#sky)"/>
+      <rect y="150" width="430" height="70" fill="url(#lawn)"/>
+      <g fill="#f7fbf9" stroke="#cfdcd7" stroke-width="1">
+        <rect x="252" y="86" width="58" height="64" rx="3"/>
+        <rect x="314" y="96" width="46" height="54" rx="3"/>
+        <rect x="364" y="104" width="40" height="46" rx="3"/>
+      </g>
+      <g fill="#8fa8a2">
+        <rect x="260" y="96" width="12" height="12" rx="1"/><rect x="280" y="96" width="12" height="12" rx="1"/>
+        <rect x="260" y="116" width="12" height="12" rx="1"/><rect x="280" y="116" width="12" height="12" rx="1"/>
+        <rect x="322" y="106" width="11" height="11" rx="1"/><rect x="340" y="106" width="11" height="11" rx="1"/>
+        <rect x="322" y="126" width="11" height="11" rx="1"/><rect x="340" y="126" width="11" height="11" rx="1"/>
+      </g>
+      <g stroke="#c8b79b" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.95">
+        <path d="M18 214 C 90 196, 130 172, 196 160 S 320 150, 410 146"/>
+      </g>
+      <g fill="#e7dcc6">
+        <ellipse cx="40" cy="208" rx="9" ry="4"/><ellipse cx="66" cy="201" rx="9" ry="4"/>
+        <ellipse cx="92" cy="193" rx="9" ry="4"/><ellipse cx="118" cy="184" rx="9" ry="4"/>
+        <ellipse cx="146" cy="174" rx="9" ry="4"/><ellipse cx="176" cy="166" rx="9" ry="4"/>
+        <ellipse cx="208" cy="160" rx="9" ry="4"/><ellipse cx="240" cy="157" rx="9" ry="4"/>
+      </g>
+      <g>
+        <rect x="196" y="120" width="6" height="40" rx="3" fill="#8b6f4e"/>
+        <g fill="#2f8f6d">
+          <path d="M199 122 q -26 -12 -38 4 q 22 -4 38 4z"/>
+          <path d="M199 122 q 26 -12 38 4 q -22 -4 -38 4z"/>
+          <path d="M199 120 q -14 -22 4 -30 q 4 18 -4 30z"/>
+          <path d="M199 120 q 14 -22 -4 -30 q -4 18 4 30z"/>
+        </g>
+      </g>
+      <g>
+        <rect x="120" y="132" width="5" height="32" rx="2.5" fill="#8b6f4e"/>
+        <g fill="#3a9c78">
+          <path d="M122 134 q -20 -10 -30 2 q 18 -3 30 3z"/>
+          <path d="M122 134 q 20 -10 30 2 q -18 -3 -30 3z"/>
+          <path d="M122 132 q -10 -18 2 -24 q 4 14 -2 24z"/>
+        </g>
+      </g>
+      <g>
+        <ellipse cx="96" cy="196" rx="42" ry="14" fill="#bfe0ea"/>
+        <ellipse cx="96" cy="194" rx="34" ry="10" fill="#a9d4e2"/>
+        <ellipse cx="80" cy="192" rx="10" ry="3" fill="#eaf6fa" opacity="0.8"/>
+      </g>
+      <g fill="#2f8f6d" opacity="0.9">
+        <circle cx="300" cy="176" r="9"/><circle cx="330" cy="182" r="7"/><circle cx="360" cy="174" r="8"/>
+      </g>
+    </svg>
+    <span class="tag">رسم توضيحي من the5vs — مش صورة الإعلان</span>
   </div>
-  <div class="thumbs">
-    <img src="https://static.shared.propertyfinder.eg/media/images/listing/FD03W5JMQTTBDVH5JDS9QSHXDR/4b221b2b-8123-4d15-a1dd-7e5c53aacecc/668x452.webp?v=8d0a00ab63a8be694b4093bbf7f263ca" alt="صورة الوحدة من الإعلان" referrerpolicy="no-referrer" loading="lazy">
-    <img src="https://static.shared.propertyfinder.eg/media/images/listing/FD03W5JMQTTBDVH5JDS9QSHXDR/5a2896d7-5d64-472f-8ad8-9b368b33ee37/668x452.webp?v=61b50235e01b1f3b8f279e0816654598" alt="صورة الوحدة من الإعلان" referrerpolicy="no-referrer" loading="lazy">
-  </div>
-
-  <div class="head">
-    <h1>Egypt Best Properties</h1>
-    <span>المساعد الذكي · نسخة تجريبية</span>
-    <div class="unit">فيلا ١٨٠ متر في ماونتن فيو iCity — MV3</div>
   </div>
 
   <div class="card">
